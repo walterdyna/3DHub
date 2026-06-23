@@ -1,0 +1,54 @@
+// Configuração do Prisma para o projeto 3DHub
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+/// Tabela para guardar os tokens de acesso de cada loja conectada
+model TokenShopee {
+  id           Int      @id @default(autoincrement())
+  shopId       BigInt   @unique @map("shop_id") // ID da loja na Shopee
+  accessToken  String   @map("access_token") @db.Text // Token para fazer as requisições
+  refreshToken String   @map("refresh_token") @db.Text // Token para renovar o access_token quando expirar
+  expiresAt    DateTime @map("expires_at") // Data e hora exata em que o token expira
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("tokens_shopee")
+}
+
+/// Tabela de Configurações Globais da Loja
+model ConfiguracaoLoja {
+  id                Int      @id @default(autoincrement())
+  shopId            BigInt   @unique @map("shop_id") // Relaciona com a loja correspondente
+  nomeLoja          String   @map("nome_loja") @db.VarChar(255)
+  caixaPadrao       Json     @map("caixa_padrao") 
+  logisticaPadrao   Json     @map("logistica_padrao")
+  templateDescricao String   @map("template_descricao") @db.Text
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("configuracoes_loja")
+}
+
+/// Tabela de Cadastro dos Produtos 3D
+model Produto {
+  id             Int      @id @default(autoincrement())
+  shopId         BigInt   @map("shop_id") // De qual loja é esse produto
+  nomeCurto      String   @map("nome_curto") @db.VarChar(120)
+  preco          Float    
+  estoque        Int      @default(99) 
+  detalhesPeca   String?  @map("detalhes_peca") @db.Text 
+  imagens        String[] 
+  shopeeItemId   BigInt?  @map("shopee_item_id") 
+  shopeeStatus   String   @default("PENDENTE") @map("shopee_status") @db.VarChar(50) 
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("produtos")
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3DHub - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-zinc-950 text-zinc-50 min-h-screen flex">
+
+  <aside class="w-64 bg-zinc-900 border-r border-zinc-800 p-6 flex flex-col justify-between">
+    <div class="space-y-8">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center font-black text-zinc-950 shadow-lg shadow-emerald-500/20">3D</div>
+        <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-zinc-50 to-zinc-400 bg-clip-text text-transparent">3DHub</span>
+      </div>
+      <nav class="space-y-1">
+        <a href="/dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-zinc-800 text-emerald-400 font-medium transition-all">
+          <i class="fa-solid fa-chart-pie w-5"></i>Dashboard
+        </a>
+        <a href="/produtos.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900/50 transition-all">
+          <i class="fa-solid fa-cube w-5"></i>Produtos 3D
+        </a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-3 border-t border-zinc-800 pt-4">
+      <div class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center font-bold text-zinc-400 border border-zinc-700">U</div>
+      <div>
+        <p class="text-sm font-semibold text-zinc-200">Usuario Teste</p>
+        <p class="text-xs text-zinc-500">Plano Premium</p>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-10 space-y-8 overflow-y-auto">
+    <header class="flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold tracking-tight text-zinc-100">Visão Geral</h1>
+        <p class="text-zinc-400 text-sm">Controle de estoque do Neon e Inteligência de Mercado integrados.</p>
+      </div>
+      <div class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-4 py-2 rounded-xl text-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Servidor Local Ativo
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl">
+        <p class="text-zinc-400 font-medium text-sm">Produtos Cadastrados</p>
+        <p class="text-4xl font-bold mt-2 text-zinc-100" id="total-produtos">...</p>
+      </div>
+      <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl">
+        <p class="text-zinc-400 font-medium text-sm">Status da Loja</p>
+        <p class="text-xl font-bold mt-4 text-emerald-400 flex items-center gap-2">
+          <i class="fa-solid fa-circle-check"></i> Simulador Conectado
+        </p>
+      </div>
+      <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl">
+        <p class="text-zinc-400 font-medium text-sm">Faturamento Sincronizado</p>
+        <p class="text-4xl font-bold mt-2 text-emerald-400">R$ 1.250,00</p>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 xl:grid-cols-2 gap-6">
+      <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl flex flex-col justify-between space-y-4">
+        <div>
+          <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm uppercase tracking-wider mb-2">
+            <i class="fa-solid fa-trophy"></i> Seu Campeão de Vendas
+          </div>
+          <h3 class="text-xl font-bold text-zinc-100" id="nosso-produto-nome">Carregando banco...</h3>
+          <p class="text-xs text-zinc-500 mt-1">SKU do item: <span id="nosso-produto-sku" class="font-mono text-zinc-300">---</span></p>
+        </div>
+        <div class="pt-4 border-t border-zinc-800/60 flex justify-between items-center">
+          <span class="text-zinc-400 text-sm">Total de pedidos impressos:</span>
+          <span class="bg-emerald-500/10 text-emerald-400 font-bold px-3 py-1 rounded-lg text-sm" id="nosso-produto-vendas">0 vendas</span>
+        </div>
+      </div>
+
+      <div class="bg-zinc-950 border-2 border-emerald-500/20 p-6 rounded-2xl flex flex-col justify-between space-y-4 shadow-xl shadow-emerald-500/5">
+        <div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2 text-amber-400 font-semibold text-sm uppercase tracking-wider">
+              <i class="fa-solid fa-fire animate-bounce"></i> Tendência Quente na Shopee
+            </div>
+            <span class="bg-amber-400/10 text-amber-400 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Oportunidade</span>
+          </div>
+          <h3 class="text-lg font-bold text-zinc-100 mt-2" id="shopee-produto-nome">...</h3>
+          <p class="text-xs text-zinc-400 mt-1" id="shopee-produto-cat">...</p>
+        </div>
+        <div class="p-3 bg-zinc-900/80 border border-zinc-800 rounded-xl text-xs text-zinc-300" id="shopee-insight">
+          ...
+        </div>
+        <div class="pt-2 flex justify-between items-center text-sm">
+          <span class="text-zinc-500">Média de Preço: <strong class="text-zinc-300" id="shopee-preco">...</strong></span>
+          <span class="bg-amber-400 text-zinc-950 font-black px-3 py-1 rounded-lg text-xs flex items-center gap-1">
+            <i class="fa-solid fa-chart-line"></i> <span id="shopee-vendas">...</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+      <div class="flex justify-between items-center mb-4">
+        <div>
+          <h3 class="text-xl font-bold text-zinc-100">Produtos no Banco Neon</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">Gerenciamento ativo. Você pode editar ou deletar itens em tempo real.</p>
+        </div>
+        <a href="/produtos.html" class="bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1 transition-all">
+          <i class="fa-solid fa-plus"></i> Novo Item 3D
+        </a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-zinc-800 text-xs text-zinc-400 uppercase tracking-wider">
+              <th class="py-3 px-4">Nome do Produto</th>
+              <th class="py-3 px-4">SKU / Código</th>
+              <th class="py-3 px-4">Preço Sugerido</th>
+              <th class="py-3 px-4">Estoque Shopee</th>
+              <th class="py-3 px-4 text-center">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-produtos-corpo">
+            <tr>
+              <td colspan="5" class="py-6 text-center text-zinc-500 text-sm">Buscando inventário do Neon...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    async function carregarDadosDashboard() {
+      try {
+        const res = await fetch('/teste-banco');
+        const dados = await res.json();
+        
+        document.getElementById('total-produtos').innerText = dados.total_produtos || 0;
+        document.getElementById('nosso-produto-nome').innerText = dados.nosso_mais_vendido.nome;
+        document.getElementById('nosso-produto-sku').innerText = dados.nosso_mais_vendido.sku;
+        document.getElementById('nosso-produto-vendas').innerText = dados.nosso_mais_vendido.vendas + " vendas";
+
+        document.getElementById('shopee-produto-nome').innerText = dados.shopee_mais_vendido.nome;
+        document.getElementById('shopee-produto-cat').innerText = dados.shopee_mais_vendido.categoria;
+        document.getElementById('shopee-insight').innerText = dados.shopee_mais_vendido.insight_3d;
+        document.getElementById('shopee-preco').innerText = dados.shopee_mais_vendido.preco_medio;
+        document.getElementById('shopee-vendas').innerText = dados.shopee_mais_vendido.vendas_mes;
+
+        const corpoTabela = document.getElementById('tabela-produtos-corpo');
+        corpoTabela.innerHTML = '';
+
+        if (!dados.produtos_lista || dados.produtos_lista.length === 0) {
+          corpoTabela.innerHTML = `
+            <tr>
+              <td colspan="5" class="py-8 text-center text-zinc-500 text-sm">
+                <i class="fa-solid fa-box-open text-xl block mb-2 text-zinc-600"></i>
+                Nenhum produto cadastrado no banco Neon ainda.
+              </td>
+            </tr>
+          `;
+        } else {
+          dados.produtos_lista.forEach(prod => {
+            corpoTabela.innerHTML += `
+              <tr class="border-b border-zinc-800/50 hover:bg-zinc-800/20 transition-all text-sm">
+                <td class="py-4 px-4 font-medium text-zinc-200">${prod.nome}</td>
+                <td class="py-4 px-4 font-mono text-zinc-400 text-xs">${prod.sku}</td>
+                <td class="py-4 px-4 text-emerald-400 font-semibold">R$ ${parseFloat(prod.preco).toFixed(2)}</td>
+                <td class="py-4 px-4">
+                  <span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2 py-0.5 rounded-full">
+                    ${prod.estoque} un ativo
+                  </span>
+                </td>
+                <td class="py-4 px-4 text-center space-x-2">
+                  <button onclick="editarProduto(${prod.id}, ${prod.preco}, ${prod.estoque})" class="text-amber-400 hover:text-amber-500 p-1 transition-all" title="Editar">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </button>
+                  <button onclick="deletarProduto(${prod.id})" class="text-rose-500 hover:text-rose-600 p-1 transition-all" title="Excluir">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          });
+        }
+      } catch (e) {
+        console.error("Erro ao carregar dados", e);
+      }
+    }
+
+    async function deletarProduto(id) {
+      if(confirm("Tem certeza que deseja deletar esse produto do seu banco Neon e da Shopee?")) {
+        const res = await fetch(`/api/produtos/${id}`, { method: 'DELETE' });
+        const resultado = await res.json();
+        if(resultado.sucesso) {
+          alert(resultado.mensagem);
+          carregarDadosDashboard();
+        } else {
+          alert("Erro ao deletar item.");
+        }
+      }
+    }
+
+    async function editarProduto(id, precoAtual, estoqueAtual) {
+      const novoPreco = prompt("Digite o novo Preço de Venda:", precoAtual);
+      const novoEstoque = prompt("Digite a nova Quantidade de Estoque:", estoqueAtual);
+      
+      if(novoPreco !== null && novoEstoque !== null) {
+        const res = await fetch(`/api/produtos/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ preco: novoPreco, estoque: novoEstoque })
+        });
+        const resultado = await res.json();
+        if(resultado.sucesso) {
+          alert("Produto atualizado com sucesso!");
+          carregarDadosDashboard();
+        } else {
+          alert("Erro ao atualizar item.");
+        }
+      }
+    }
+
+    carregarDadosDashboard();
+  </script>
+</body>
+</html>
